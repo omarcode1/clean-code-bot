@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clean-code-bot"
+version = "0.1.0"
+description = "CLI tool that refactors Python toward SOLID, documented code via an LLM."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "bleach>=6.1.0,<7",
+    "click>=8.1.0,<9",
+    "httpx>=0.27.0,<1",
+    "openai>=1.40.0,<2",
+]
+
+[project.scripts]
+clean-code = "clean_code_bot.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["clean_code_bot*"]
